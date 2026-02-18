@@ -13,7 +13,7 @@ WORKDIR $RAILS_ROOT
 # install packages
 RUN apk update \
  && apk upgrade \
- && apk add --update --no-cache $BUILD_PACKAGES $DEV_PACKAGES $RUBY_PACKAGES
+ && apk add --update --no-cache $BUILD_PACKAGES $DEV_PACKAGES $RUBY_PACKAGES shared-mime-info
 
 # install rubygem
 COPY Gemfile Gemfile.lock $RAILS_ROOT/
@@ -46,3 +46,7 @@ RUN apk update \
  && apk add --update --no-cache $PACKAGES
 
 COPY --from=build-env $RAILS_ROOT $RAILS_ROOT
+
+EXPOSE 3000
+
+CMD ["bundle", "exec", "puma", "-C", "config/puma.rb"]
